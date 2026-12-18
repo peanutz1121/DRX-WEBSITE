@@ -1,0 +1,7 @@
+<div class="grid">{% for f in form.visible_fields %}{% if f.name != "DELETE" %}
+<div class="f{% if f.errors %} bad{% endif %}{% if f.field.widget.input_type == 'checkbox' %} chk{% endif %}">
+  {% if f.field.widget.input_type == 'checkbox' %}<label>{{ f }} {{ f.label }}</label>{% else %}<label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
+  {% if f.help_text %}<small>{{ f.help_text }}</small>{% endif %}
+  {% for e in f.errors %}<small class="err">{{ e }}</small>{% endfor %}
+</div>{% endif %}{% endfor %}</div>
+{% if form.non_field_errors %}<p class="msg error">{{ form.non_field_errors }}</p>{% endif %}

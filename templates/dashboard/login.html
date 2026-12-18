@@ -1,0 +1,12 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin login</title>
+<link rel="icon" href="{% if site.icon %}{{ site.icon.url }}{% else %}{% static 'icons/favicon.svg' %}{% endif %}">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}"></head>
+<body class="center"><form class="card login" method="post">{% csrf_token %}
+<h1>Admin login</h1>
+{% if error %}<p class="msg error">{{ error }}</p>{% endif %}
+<label>Username<input name="username" autocomplete="username" required autofocus></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="btn primary">Log in</button><a class="link" href="{% url 'home' %}">← Back to site</a>
+</form></body></html>

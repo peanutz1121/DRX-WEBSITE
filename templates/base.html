@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ site.page_title }}</title>
+<meta name="description" content="{{ site.meta_description }}">
+<meta property="og:title" content="{{ site.page_title }}">
+<meta property="og:description" content="{{ site.tagline }}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/fallback.jpg' %}">
+<link rel="icon" href="{% if site.icon %}{{ site.icon.url }}{% else %}{% static 'icons/favicon.svg' %}{% endif %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+{% block content %}{% endblock %}
+<script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>
